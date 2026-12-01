@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  // Default color scheme: 'color', 'dark' or 'light'. Change this one word to change what visitors see first.
+  var DEFAULT_SCHEME = 'color';
+  document.documentElement.setAttribute('data-scheme', DEFAULT_SCHEME);
+</script>
+<title>Corollary — Clear-eyed counsel for founders and their teams</title>
+<meta name="description" content="Andrew Bartholomew helps founders solve complex problems at the intersection of strategy, go-to-market, pricing, and data.">
+<meta property="og:title" content="Corollary">
+<meta property="og:description" content="Clear-eyed counsel for founders and their teams.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://corollary.info/">
+<meta property="og:image" content="https://corollary.info/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&display=swap">
+<style>
+  :root {
+    --ultramarine: #1F4E9C;
+    --vermilion: #C8372D;
+    --ochre: #D9A21B;
+    --ink: #2A2826;
+    --paper: #F4EEE4;
+  }
+  /* Each scheme sets the colors of the three sections and the mark. */
+  [data-scheme="color"] { --hero-bg: var(--ultramarine); --hero-fg: var(--paper); --mid-bg: var(--paper); --mid-fg: var(--ink); --foot-bg: var(--vermilion); --foot-fg: var(--paper); --foot-small: #F7D9D4; }
+  [data-scheme="dark"]  { --hero-bg: var(--ink); --hero-fg: var(--paper); --mid-bg: var(--paper); --mid-fg: var(--ink); --foot-bg: var(--ink); --foot-fg: var(--paper); --foot-small: #BFB8AC; }
+  [data-scheme="light"] { --hero-bg: var(--paper); --hero-fg: var(--ink); --mid-bg: var(--ink); --mid-fg: var(--paper); --foot-bg: var(--paper); --foot-fg: var(--ink); --foot-small: #6B655C; }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Inter, system-ui, sans-serif; line-height: 1.5; background: var(--mid-bg); color: var(--mid-fg); }
+  a { color: inherit; }
+  a:hover { opacity: 0.8; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+  .serif { font-family: 'Baskervville', Georgia, serif; font-weight: 400; }
+
+  .hero { background: var(--hero-bg); color: var(--hero-fg); }
+  .hero .wrap { padding-top: 32px; padding-bottom: 96px; }
+  .topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 72px; }
+  .brand { display: flex; align-items: center; gap: 12px; font-size: 30px; line-height: 1; }
+  .hero-row { display: flex; flex-wrap: wrap; align-items: center; gap: 48px; }
+  h1 { flex: 1 1 520px; margin: 0; font-size: clamp(2.6rem, 6vw, 4.75rem); line-height: 1.05; }
+  .hero-mark { flex: 0 1 420px; width: 100%; max-width: 420px; height: auto; }
+
+  .middle { background: var(--mid-bg); color: var(--mid-fg); }
+  .middle .wrap { padding-top: 120px; padding-bottom: 120px; }
+  .intro { margin: 0; max-width: 940px; font-size: clamp(1.6rem, 2.8vw, 2.4rem); line-height: 1.3; }
+  .logos { margin: 80px auto 0; max-width: 900px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: center; justify-items: center; gap: 40px 48px; }
+  .logo { grid-column: span 4; }
+  .logo:nth-child(-n+4) { grid-column: span 3; }
+  .logo img { display: block; height: 30px; width: auto; max-width: 100%; object-fit: contain; }
+  .logo.caps img { height: 20px; }
+  .logo .on-dark { display: none; }
+  [data-scheme="light"] .logo .on-light { display: none; }
+  [data-scheme="light"] .logo .on-dark { display: block; }
+
+  .footer { background: var(--foot-bg); color: var(--foot-fg); }
+  .footer .wrap { padding-top: 96px; padding-bottom: 40px; display: flex; flex-direction: column; gap: 72px; }
+  .talk { font-size: clamp(3rem, 7vw, 6rem); line-height: 1; margin: 0 0 20px; }
+  .email { font-size: clamp(1.25rem, 2.2vw, 1.75rem); }
+  .footline { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; font-size: 13px; color: var(--foot-small); }
+  .schemes { display: flex; gap: 6px; }
+  .schemes button { width: 44px; height: 44px; padding: 6px; border: none; border-radius: 50%; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+
+  /* The mark: solid circles in color, outline + dot in black and white. */
+  .mark .solid { display: inline; }
+  .mark .outline { display: none; }
+  [data-scheme="dark"] .mark .solid, [data-scheme="light"] .mark .solid { display: none; }
+  [data-scheme="dark"] .mark .outline, [data-scheme="light"] .mark .outline { display: inline; }
+  .mark .outline circle { stroke: currentColor; }
+  .mark .outline .dot { fill: currentColor; stroke: none; }
+  /* The color button turns blue and yellow on the red footer so neither circle disappears. */
+  [data-scheme="color"] .swatch-color .big { fill: var(--ultramarine); }
+
+  @media (max-width: 600px) {
+    .hide-mobile { display: none; }
+    .logos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .logo, .logo:nth-child(-n+4) { grid-column: span 1; }
+    .logo:last-child { grid-column: span 2; }
+    .hero-mark { max-width: 240px; }
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand serif">
+        <svg class="mark" width="34" height="34" viewBox="38 38 76 76" aria-hidden="true">
+          <g class="solid"><circle cx="70" cy="70" r="30" fill="#C8372D"/><circle cx="99.7" cy="99.7" r="12" fill="#D9A21B"/></g>
+          <g class="outline"><circle cx="70" cy="70" r="30" fill="none" stroke-width="3"/><circle class="dot" cx="100.76" cy="100.76" r="12"/></g>
+        </svg>
+        Corollary
+      </div>
+    </div>
+    <div class="hero-row">
+      <h1 class="serif">Clear-eyed counsel for founders and their teams.</h1>
+      <svg class="hero-mark mark" viewBox="36 36 80 80" role="img" aria-label="Corollary mark: a large circle with a smaller circle tangent to it">
+        <g class="solid"><circle cx="70" cy="70" r="30" fill="#C8372D"/><circle cx="99.7" cy="99.7" r="12" fill="#D9A21B"/></g>
+        <g class="outline"><circle cx="70" cy="70" r="30" fill="none" stroke-width="1.5"/><circle class="dot" cx="100.23" cy="100.23" r="12"/></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="middle">
+  <div class="wrap">
+    <p class="intro serif">I'm Andrew Bartholomew. I help founders solve complex problems at the intersection of strategy, go-to-market, pricing, and data.</p>
+    <div class="logos">
+      <div class="logo"><img class="on-light" src="assets/logos/squarespace-ink.png" alt="Squarespace"><img class="on-dark" src="assets/logos/squarespace-paper.png" alt="Squarespace"></div>
+      <div class="logo"><img class="on-light" src="assets/logos/genius-ink.png" alt="Genius AI"><img class="on-dark" src="assets/logos/genius-paper.png" alt="Genius AI"></div>
+      <div class="logo"><img class="on-light" src="assets/logos/air-ink.png" alt="Air"><img class="on-dark" src="assets/logos/air-paper.png" alt="Air"></div>
+      <div class="logo caps"><img class="on-light" src="assets/logos/tertulia-ink.png" alt="Tertulia"><img class="on-dark" src="assets/logos/tertulia-paper.png" alt="Tertulia"></div>
+      <div class="logo"><img class="on-light" src="assets/logos/todaytix-ink.png" alt="TodayTix"><img class="on-dark" src="assets/logos/todaytix-paper.png" alt="TodayTix"></div>
+      <div class="logo"><img class="on-light" src="assets/logos/givebutter-ink.png" alt="Givebutter"><img class="on-dark" src="assets/logos/givebutter-paper.png" alt="Givebutter"></div>
+      <div class="logo"><img class="on-light" src="assets/logos/mighty-ink.png" alt="Mighty"><img class="on-dark" src="assets/logos/mighty-paper.png" alt="Mighty"></div>
+    </div>
+  </div>
+</section>
+
+<section class="footer">
+  <div class="wrap">
+    <div>
+      <p class="talk serif">Let's talk.</p>
+      <a class="email" href="mailto:andrew@corollary.info">andrew@corollary.info</a>
+    </div>
+    <div class="footline">
+      <div>Corollary LLC · Philadelphia</div>
+      <div class="schemes" role="group" aria-label="Color scheme">
+        <button type="button" class="swatch-color" data-set="color" aria-label="Color scheme">
+          <svg width="28" height="28" viewBox="28 28 76 76" aria-hidden="true"><circle class="big" cx="60" cy="60" r="30" fill="#C8372D"/><circle cx="89.7" cy="89.7" r="12" fill="#D9A21B"/></svg>
+        </button>
+        <button type="button" data-set="dark" aria-label="Black scheme">
+          <svg width="28" height="28" viewBox="28 28 76 76" aria-hidden="true"><circle cx="60" cy="60" r="30" fill="#2A2826"/><circle cx="89.7" cy="89.7" r="12" fill="#F4EEE4"/></svg>
+        </button>
+        <button type="button" data-set="light" aria-label="White scheme">
+          <svg width="28" height="28" viewBox="28 28 76 76" aria-hidden="true"><circle cx="60" cy="60" r="30" fill="#F4EEE4"/><circle cx="89.7" cy="89.7" r="12" fill="#2A2826"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var buttons = document.querySelectorAll('.schemes button');
+    function setScheme(s) {
+      root.setAttribute('data-scheme', s);
+      buttons.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-set') === s ? 'true' : 'false'); });
+    }
+    buttons.forEach(function (b) { b.addEventListener('click', function () { setScheme(b.getAttribute('data-set')); }); });
+    setScheme(root.getAttribute('data-scheme') || 'color');
+  })();
+</script>
+</body>
+</html>
