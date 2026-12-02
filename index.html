@@ -78,6 +78,9 @@
   .mark .outline .dot { fill: currentColor; stroke: none; }
   /* The color button turns blue and yellow on the red footer so neither circle disappears. */
   [data-scheme="color"] .swatch-color .big { fill: var(--ultramarine); }
+  /* A button circle that matches the footer gets a thin contrasting outline so it stays visible. */
+  [data-scheme="dark"] .schemes .ink-fill { stroke: var(--paper); stroke-width: 3; }
+  [data-scheme="light"] .schemes .paper-fill { stroke: var(--ink); stroke-width: 3; }
 
   @media (max-width: 600px) {
     .hide-mobile { display: none; }
@@ -139,10 +142,10 @@
           <svg width="28" height="28" viewBox="28 28 76 76" aria-hidden="true"><circle class="big" cx="60" cy="60" r="30" fill="#C8372D"/><circle cx="89.7" cy="89.7" r="12" fill="#D9A21B"/></svg>
         </button>
         <button type="button" data-set="dark" aria-label="Black scheme">
-          <svg width="28" height="28" viewBox="28 28 76 76" aria-hidden="true"><circle cx="60" cy="60" r="30" fill="#2A2826"/><circle cx="89.7" cy="89.7" r="12" fill="#F4EEE4"/></svg>
+          <svg width="28" height="28" viewBox="28 28 76 76" aria-hidden="true"><circle class="ink-fill" cx="60" cy="60" r="30" fill="#2A2826"/><circle class="paper-fill" cx="89.7" cy="89.7" r="12" fill="#F4EEE4"/></svg>
         </button>
         <button type="button" data-set="light" aria-label="White scheme">
-          <svg width="28" height="28" viewBox="28 28 76 76" aria-hidden="true"><circle cx="60" cy="60" r="30" fill="#F4EEE4"/><circle cx="89.7" cy="89.7" r="12" fill="#2A2826"/></svg>
+          <svg width="28" height="28" viewBox="28 28 76 76" aria-hidden="true"><circle class="paper-fill" cx="60" cy="60" r="30" fill="#F4EEE4"/><circle class="ink-fill" cx="89.7" cy="89.7" r="12" fill="#2A2826"/></svg>
         </button>
       </div>
     </div>
