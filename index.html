@@ -4,9 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
-  // Default color scheme: 'color', 'dark' or 'light'. Change this one word to change what visitors see first.
-  var DEFAULT_SCHEME = 'color';
-  document.documentElement.setAttribute('data-scheme', DEFAULT_SCHEME);
+  // Default color scheme: 'random', 'color', 'dark' or 'light'. Change this one word to change what visitors see first.
+  // 'random' picks one of the three schemes on every page load.
+  var DEFAULT_SCHEME = 'random';
+  var SCHEMES = ['color', 'dark', 'light'];
+  var startScheme = DEFAULT_SCHEME === 'random' ? SCHEMES[Math.floor(Math.random() * SCHEMES.length)] : DEFAULT_SCHEME;
+  document.documentElement.setAttribute('data-scheme', startScheme);
 </script>
 <title>Corollary — Clear-eyed counsel for founders and their teams</title>
 <meta name="description" content="Andrew Bartholomew helps founders solve complex problems at the intersection of strategy, go-to-market, pricing, and data.">

@@ -7,10 +7,10 @@ The one-page website for Corollary LLC, hosted on GitHub Pages.
 Open `index.html` and change this line near the top:
 
 ```js
-var DEFAULT_SCHEME = 'color';
+var DEFAULT_SCHEME = 'random';
 ```
 
-Use `'color'` (ultramarine, off-white, vermilion), `'dark'` (newsprint black) or `'light'` (off-white). Visitors can still switch with the buttons at the bottom right.
+Use `'random'` (a different scheme on each page load, the current setting), `'color'` (ultramarine, off-white, vermilion), `'dark'` (newsprint black) or `'light'` (off-white). Visitors can still switch with the buttons at the bottom right.
 
 ## Files
 
