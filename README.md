@@ -17,7 +17,7 @@ Use `'random'` (a different scheme on each page load, the current setting), `'co
 - `index.html`: the whole site: markup, styles, the scheme switcher and the mark's orbit (clicking the header logo or the large mark plays one orbit)
 - `assets/logos/`: client logos, `-ink` for light backgrounds and `-paper` for dark ones
 - `favicon.svg`, `apple-touch-icon.png`, `assets/og.png`: icons and the link-preview image
-- `assets/email/`, `email/signature.html`: the email signature (animated wordmark GIF, still PNG, and an unlisted page to copy the signature from)
+- `assets/email/`, `email/signature.html`: the email signature (animated wordmark GIF at its exact display size, still PNG, and an unlisted page to copy the signature from)
 - `CNAME`: tells GitHub Pages to serve the site at corollary.info
 
 ## Palette
