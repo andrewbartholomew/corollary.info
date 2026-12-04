@@ -50,7 +50,11 @@
   .brand { display: flex; align-items: center; gap: 12px; font-size: 30px; line-height: 1; }
   .hero-row { display: flex; flex-wrap: wrap; align-items: center; gap: 48px; }
   h1 { flex: 1 1 520px; margin: 0; font-size: clamp(2.6rem, 6vw, 4.75rem); line-height: 1.05; }
-  .hero-mark { flex: 0 1 420px; width: 100%; max-width: 420px; height: auto; }
+  .hero-mark { flex: 0 1 420px; width: 100%; max-width: 420px; height: auto; overflow: visible; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  /* The outlined large circle is filled with the background so the small circle is hidden when it passes behind. */
+  .hero-mark .outline circle:not(.dot), .brand .mark .outline circle:not(.dot) { fill: var(--hero-bg); }
+  .brand { cursor: pointer; -webkit-tap-highlight-color: transparent; user-select: none; }
+  .brand .mark { overflow: visible; }
 
   .middle { background: var(--mid-bg); color: var(--mid-fg); }
   .middle .wrap { padding-top: 120px; padding-bottom: 120px; }
@@ -156,6 +160,51 @@
     }
     buttons.forEach(function (b) { b.addEventListener('click', function () { setScheme(b.getAttribute('data-set')); }); });
     setScheme(root.getAttribute('data-scheme') || 'color');
+  })();
+
+  // The mark's orbit, played when the header logo or the large mark is clicked or tapped: from where the small
+  // circle rests it swings up and to the left in front of the large circle, passes behind it (hidden) and comes back to rest.
+  (function () {
+    if (!window.requestAnimationFrame) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) return;
+    var CX = 70, CY = 70, R2 = 12, TILT = 78 * Math.PI / 180, TURN = 2 * Math.PI, DUR = 2550;
+    function inOut(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+    function orbiter(svg, trigger) {
+      if (!svg || !trigger) return;
+      // Each version of the mark keeps its own resting distance (the outline pushes the small circle out by half its stroke).
+      var parts = [].map.call(svg.querySelectorAll('g'), function (g) {
+        var circles = g.querySelectorAll('circle'), big = circles[0], small = circles[1];
+        return { g: g, big: big, small: small, rest: Math.hypot(+small.getAttribute('cx') - CX, +small.getAttribute('cy') - CY) };
+      });
+      function place(phi) {
+        parts.forEach(function (p) {
+          var lx = p.rest * Math.cos(phi), ly = -p.rest * Math.sin(phi) * Math.cos(TILT), z = p.rest * Math.sin(phi) * Math.sin(TILT);
+          p.small.setAttribute('cx', (CX + (lx - ly) * Math.SQRT1_2).toFixed(2));
+          p.small.setAttribute('cy', (CY + (lx + ly) * Math.SQRT1_2).toFixed(2));
+          p.small.setAttribute('r', (R2 * (1 + 0.16 * z / p.rest)).toFixed(2));
+          // Behind the large circle: draw the small one first so the large one covers it.
+          if (z < 0 && p.small.nextElementSibling === p.big) return;
+          if (z < 0) p.g.insertBefore(p.small, p.big);
+          else if (p.small.nextElementSibling === p.big) p.g.insertBefore(p.big, p.small);
+        });
+      }
+      var running = false;
+      trigger.addEventListener('click', function () {
+        if (running) return;
+        running = true;
+        var t0 = null;
+        function frame(now) {
+          if (t0 === null) t0 = now;
+          var t = Math.min(1, (now - t0) / DUR);
+          place(TURN * inOut(t));
+          if (t < 1) requestAnimationFrame(frame); else { place(0); running = false; }
+        }
+        requestAnimationFrame(frame);
+      });
+    }
+    orbiter(document.querySelector('.hero-mark'), document.querySelector('.hero-mark'));
+    orbiter(document.querySelector('.brand .mark'), document.querySelector('.brand'));
   })();
 </script>
 </body>

@@ -14,7 +14,7 @@ Use `'random'` (a different scheme on each page load, the current setting), `'co
 
 ## Files
 
-- `index.html`: the whole site: markup, styles and the scheme switcher
+- `index.html`: the whole site: markup, styles, the scheme switcher and the mark's orbit (clicking the header logo or the large mark plays one orbit)
 - `assets/logos/`: client logos, `-ink` for light backgrounds and `-paper` for dark ones
 - `favicon.svg`, `apple-touch-icon.png`, `assets/og.png`: icons and the link-preview image
 - `CNAME`: tells GitHub Pages to serve the site at corollary.info
